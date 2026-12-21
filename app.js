@@ -51,11 +51,22 @@ function Header({t,lang,setLang}){
   </header>`;
 }
 function Hero({t}){
-  return html`<section className="hero" id="top"><div className="wrap">
-    <h1>${t.h1}</h1><p>${t.sub}</p>
-    <div className="cta"><a className="btn" href="#book">${t.book}</a><a className="btn wa" href=${WA} target="_blank" rel="noopener">${t.whatsapp}</a></div>
-    <div className="facts">${CONFIG.facts.map((f,i)=>html`<div key=${i}><${Count} to=${f[0]} sym=${f[1]}/>${t.factLabels[i]}</div>`)}</div>
+  const ph=CONFIG.heroPhoto,fv=f=>f[1]==="%"?f[0]+f[1]:f[1]+f[0];
+  return html`<section className="hero" id="top"><div className=${"wrap"+(ph?" hg":"")}>
+    <div className="ht">
+      ${t.eyebrow&&html`<span className="eyebrow">${t.eyebrow}</span>`}
+      <h1>${t.h1}</h1><p>${t.sub}</p>
+      <div className="cta"><a className="btn" href="#book">${t.book}</a><a className="btn wa" href=${WA} target="_blank" rel="noopener">${t.whatsapp}</a></div>
+      <a className="tel" dir="ltr" href=${TEL}>☎ ${CONFIG.phone}</a>
+      <div className="facts">${CONFIG.facts.map((f,i)=>html`<div key=${i}><${Count} to=${f[0]} sym=${f[1]}/>${t.factLabels[i]}</div>`)}</div>
+    </div>
+    ${ph&&html`<div className="hv"><div className="hp"><img src=${ph} alt=${t.doc.name}/></div>
+      <div className="chip c1"><b dir="ltr">${fv(CONFIG.facts[0])}</b>${t.factLabels[0]}</div>
+      <div className="chip c2"><b dir="ltr">${fv(CONFIG.facts[1])}</b>${t.factLabels[1]}</div></div>`}
   </div></section>`;
+}
+function Trust({t}){
+  return html`<div className="trust"><div className="wrap"><div className="tg">${(t.trust||[]).map((x,i)=>html`<${Reveal} key=${i} i=${i} className="ti"><i aria-hidden="true">✓</i><div><b>${x[0]}</b><span>${x[1]}</span></div><//>`)}</div></div></div>`;
 }
 
 /* ---- Before/after: illustrated smile (used when no real photos are given) ---- */
@@ -101,26 +112,27 @@ const Blocks={
     <${Reveal} className="doc"><div className="photo">${CONFIG.doctorPhoto?html`<img src=${CONFIG.doctorPhoto} alt=${t.doc.name}/>`:t.doc.photo}</div>
     <div><p className="lead" style=${{marginBottom:0}}>${t.doc.bio}</p><ul>${t.doc.points.map((p,i)=>html`<li key=${i}>${p}</li>`)}</ul></div><//><//>`,
   reviews:({t,alt})=>html`<${Sec} id="reviews" alt=${alt} title=${t.nav.reviews} lead=${t.revLead}>
-    <div className="grid">${t.reviews.map((r,i)=>html`<${Reveal} key=${i} i=${i} className="card"><p style=${{color:"var(--text)",marginBottom:10}}>${r[0]}</p><small style=${{color:"var(--muted)",fontWeight:600}}>${r[1]}</small><//>`)}</div><//>`,
+    <div className="grid">${t.reviews.map((r,i)=>html`<${Reveal} key=${i} i=${i} className="card"><div className="stars" aria-hidden="true">★★★★★</div><p style=${{color:"var(--text)",marginBottom:10}}>${r[0]}</p><small style=${{color:"var(--muted)",fontWeight:600}}>${r[1]}</small><//>`)}</div><//>`,
   book:({t,alt})=>{
-    const f=t.form,m=t.msg;
+    const f=t.form,m=t.msg,today=new Date().toISOString().slice(0,10);
     const send=e=>{e.preventDefault();const d=new FormData(e.target);
       const text=`${m[0]}\n${m[1]}: ${d.get("name")}\n${m[2]}: ${d.get("phone")}\n${m[3]}: ${d.get("service")}\n${m[4]}: ${d.get("day")||m[6]}\n${m[5]}: ${d.get("note")||"-"}`;
       window.open(WA+"?text="+encodeURIComponent(text),"_blank","noopener")};
     return html`<section id="book" className=${alt?"alt":""}><div className="wrap book">
       <${Reveal}><h2>${t.book}</h2><p className="lead">${t.bookLead}</p>
-        <form onSubmit=${send}>
+        <ol className="steps">${(t.bookSteps||[]).map((s,i)=>html`<li key=${i}><i>${i+1}</i>${s}</li>`)}</ol>
+        <form className="fc" onSubmit=${send}>
           <label>${f.name}<input name="name" required autoComplete="name"/></label>
           <label>${f.phone}<input name="phone" type="tel" inputMode="tel" required autoComplete="tel"/></label>
           <label>${f.service}<select name="service">${t.services.map((s,i)=>html`<option key=${i}>${s[0]}</option>`)}</select></label>
-          <label>${f.day}<input name="day" type="date"/></label>
+          <label>${f.day}<input name="day" type="date" min=${today}/></label>
           <label>${f.note}<textarea name="note" rows="2"></textarea></label>
           <button className="btn wa" type="submit">${f.send}</button>
         </form><//>
       <${Reveal} i=${2}><h2>${t.hoursTitle}</h2>
         <table className="hours"><tbody>${t.hours.map((h,i)=>html`<tr key=${i}><td>${h[0]}</td><td>${h[1]}</td></tr>`)}</tbody></table>
-        <p style=${{margin:"18px 0 12px"}}>${t.address}, ${t.city}</p>
-        <a className="btn ghost" target="_blank" rel="noopener" href=${"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(CONFIG.mapQuery)}>${t.map}</a><//>
+        <p style=${{margin:"18px 0 14px"}}>${t.address}, ${t.city}</p>
+        <div className="cta"><a className="btn" href=${TEL}>☎ ${t.call}</a><a className="btn ghost" target="_blank" rel="noopener" href=${"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(CONFIG.mapQuery)}>${t.map}</a></div><//>
     </div></section>`},
   faq:({t,alt})=>html`<${Sec} id="faq" alt=${alt} title=${t.nav.faq} lead=${t.faqLead}>
     <div style=${{maxWidth:720}}>${t.faq.map((q,i)=>html`<${Reveal} key=${i} i=${i}><details><summary>${q[0]}</summary><p>${q[1]}</p></details><//>`)}</div><//>`
@@ -138,7 +150,7 @@ function App(){
   },[lang]);
   return html`<${React.Fragment}>
     <${Header} t=${t} lang=${lang} setLang=${setLang}/>
-    <main><${Hero} t=${t}/>${CONFIG.sections.map((id,i)=>{const B=Blocks[id];return html`<${B} key=${id} t=${t} alt=${i%2===0}/>`})}</main>
+    <main><${Hero} t=${t}/><${Trust} t=${t}/>${CONFIG.sections.map((id,i)=>{const B=Blocks[id];return html`<${B} key=${id} t=${t} alt=${i%2===0}/>`})}</main>
     <footer><div className="wrap">
       <div><b>${t.brand}</b><br/>${t.address}, ${t.city}</div>
       <div><a href=${TEL}>${CONFIG.phone}</a><br/><a href=${"mailto:"+CONFIG.email}>${CONFIG.email}</a></div>
@@ -247,7 +259,7 @@ const TOOTH=`<svg class="tooth" viewBox="0 0 64 64" aria-hidden="true">
 const ready=()=>{
   const w=document.querySelector(".hero .wrap");
   if(!w)return requestAnimationFrame(ready);
-  w.insertAdjacentHTML("beforeend",TOOTH);
+  if(!w.querySelector(".hv"))w.insertAdjacentHTML("beforeend",TOOTH);
   const io=new IntersectionObserver(es=>es.forEach(e=>{
     if(!e.isIntersecting)return;
     document.querySelectorAll(".links a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+e.target.id));
