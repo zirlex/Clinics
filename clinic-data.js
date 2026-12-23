@@ -43,11 +43,11 @@ const CONFIG = {
   ],
 
   // ───────── أعمالنا (قبل / بعد) ─────────
-  cases: [   // بطاقات قبل/بعد بنفس ترتيب T.works. الصور في مجلد img: استبدلها بصور مرضاك الحقيقية (بموافقتهم) بنفس الأسماء. احذف photoBefore و photoAfter لإظهار رسم توضيحي
-    {skin:"#f0c9a8", lip:"#c9606a", before:{c:"#cdb465"}, after:{c:"#ffffff"}, photoBefore:"img/case1-before.jpg", photoAfter:"img/case1-after.jpg"},
-    {skin:"#d9a07a", lip:"#b0505a", before:{c:"#f1eddc", gap:3, rot:[-8, 6, -12, 0, 0, 10, -6, 9], dy:[4, -3, 6, 0, 0, -4, 5, -2]}, after:{c:"#ffffff"}, photoBefore:"img/case2-before.jpg", photoAfter:"img/case2-after.jpg"},
-    {skin:"#8d5a3b", lip:"#7a3340", before:{c:"#efe9d6", miss:[2]}, after:{c:"#ffffff"}, photoBefore:"img/case3-before.jpg", photoAfter:"img/case3-after.jpg"},
-    {skin:"#e6b48e", lip:"#c4575f", before:{c:"#e8e2cc", short:[3, 4], rot:[0, 0, 0, 5, -5, 0, 0, 0]}, after:{c:"#ffffff"}, photoBefore:"img/case4-before.jpg", photoAfter:"img/case4-after.jpg"},
+  cases: [   // بطاقات قبل/بعد بنفس ترتيب T.works. الصور بجانب index.html: استبدلها بصور مرضاك الحقيقية (بموافقتهم) بنفس الأسماء. احذف photoBefore و photoAfter لإظهار رسم توضيحي
+    {skin:"#f0c9a8", lip:"#c9606a", before:{c:"#cdb465"}, after:{c:"#ffffff"}, photoBefore:"case1-before.jpg", photoAfter:"case1-after.jpg"},
+    {skin:"#d9a07a", lip:"#b0505a", before:{c:"#f1eddc", gap:3, rot:[-8, 6, -12, 0, 0, 10, -6, 9], dy:[4, -3, 6, 0, 0, -4, 5, -2]}, after:{c:"#ffffff"}, photoBefore:"case2-before.jpg", photoAfter:"case2-after.jpg"},
+    {skin:"#8d5a3b", lip:"#7a3340", before:{c:"#efe9d6", miss:[2]}, after:{c:"#ffffff"}, photoBefore:"case3-before.jpg", photoAfter:"case3-after.jpg"},
+    {skin:"#e6b48e", lip:"#c4575f", before:{c:"#e8e2cc", short:[3, 4], rot:[0, 0, 0, 5, -5, 0, 0, 0]}, after:{c:"#ffffff"}, photoBefore:"case4-before.jpg", photoAfter:"case4-after.jpg"},
   ],
 };
 
